@@ -1,0 +1,213 @@
+@import 'tailwindcss' source(none);
+/*@import "tailwindcss/theme.css" layer(theme);*/
+/*@import "tailwindcss/preflight.css" layer(base);*/
+/*@import "tailwindcss/utilities.css" layer(utilities);*/
+@import 'nprogress/nprogress.css' layer(base);
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../../resources/views/**/*.blade.php";
+@source "../../resources/js/**/*.js";
+@source "../../resources/js/**/*.vue";
+@source "../../resources/js/**/*.ts";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+    font-family: "inter";
+    src: url("/storage/fonts/InterVariable.woff2") format("woff2");
+    font-display: swap;
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "inter";
+    src: url("/storage/fonts/InterVariable-Italic.woff2") format("woff2");
+    font-display: swap;
+    font-weight: 100 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "inter Fallback";
+    src: local("Arial");
+    ascent-override: 89.79%;
+    descent-override: 22.36%;
+    line-gap-override: 0%;
+    size-adjust: 107.89%;
+}
+
+
+/*
+[type="checkbox"]:checked {
+    background-image: url("https://static.viewsharkdev.com/img/assets/check.svg");
+}
+
+[type="checkbox"]:indeterminate {
+    background-image: url("https://static.viewsharkdev.com/img/assets/check-indeterminate.svg");
+}
+
+[type="radio"]:checked {
+    background-image: url("https://static.viewsharkdev.com/img/assets/radio.svg");
+}
+
+.vgl-item__resizer {
+    background: url('https://static.viewsharkdev.com/img/assets/move-diagonal-2.svg');
+    background-size: contain;
+}
+*/
+@layer theme {
+    :root {
+        --breakpoint-xs: 576px;
+        --font-inter: "inter", "inter Fallback";
+        --font-sans: var(--font-inter), system-ui;
+        --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times,
+        serif;
+        --default-font-family: var(--font-sans);
+        --default-font-feature-settings: var(
+                --font-sans--font-feature-settings
+        );
+        /*--default-font-variation-settings: var(*/
+        /*        --font-sans--font-variation-settings*/
+        /*);*/
+        --font-sans--font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        --header-height: 4rem;
+    }
+}
+
+@layer base {
+    html,
+    :host {
+        -webkit-text-size-adjust: 100%;
+        tab-size: 4;
+        line-height: 1.5;
+        font-family: var(
+                --default-font-family,
+                ui-sans-serif,
+                system-ui,
+                sans-serif,
+                "Apple Color Emoji",
+                "Segoe UI Emoji",
+                "Segoe UI Symbol",
+                "Noto Color Emoji"
+        ), serif;
+        font-feature-settings: var(--default-font-feature-settings, normal);
+        /*font-variation-settings: var(--default-font-variation-settings, normal);*/
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+@layer theme {
+    :root {
+        --xvh-unit: 1vh;
+        --xvw-unit: 1vw;
+        --navbar-height: 60px;
+        --sidebar-expanded-width: 256px;
+        --sidebar-collapsed-width: 56px;
+        --embedded-expanded-player-left: 272px;
+        --embedded-collapsed-player-left: 80px;
+        --chat-width: 340px;
+        --chat-expanded: 1;
+        --chat-collapsed-button: none;
+        --chat-clip-dialog-expanded: 1;
+        --chat-clip-dialog-collapsed-button: none;
+        --background-color: #141517;
+        --chat-command-validation-color: #e9113c;
+        --chat-user-info-popover-width: 340px;
+        --chatroom-font-size: 13px;
+        --chatroom-timestamps-display: none;
+        --chatroom-mod-actions-display: none;
+        --tile-hover-thickness: 6px;
+        --channel-mobile-banner-height: 44px;
+        --channel-desktop-banner-height: 134px;
+        --channel-info-height: 132px;
+        --channel-desktop-reduced-banner-height: 320px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 15px;
+    background-clip: padding-box;
+    border: 5px solid hsla(0, 0%, 0%, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    border: 5px solid hsla(0, 0%, 100%, 0.25);
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* IOS SUCKS !!!! */
+@supports (hanging-punctuation: first) and (font: -apple-system-body) and
+    (-webkit-appearance: none) {
+    html {
+        overflow-y: scroll;
+    }
+
+    #main-wrapper {
+        overflow-y: visible;
+    }
+
+    .sidebar-bg::-webkit-scrollbar,
+    .modal-body::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #sidebar-teleport {
+        display: none;
+    }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+/* @layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+} */
+
+:disabled {
+    cursor: not-allowed;
+}
+
+button {
+    @apply cursor-pointer;
+}
+
+/* input {
+    @apply border-neutral-400 dark:border-neutral-600;
+} */
+
+
+#nprogress .bar {
+    background: rgb(255, 0, 0);
+}
+
+#nprogress .peg {
+    box-shadow: 0 0 10px rgb(255, 0, 0), 0 0 5px rgb(255, 0, 0);
+}
+
+#nprogress .spinner-icon {
+    border-top-color: rgb(255, 0, 0);
+    border-left-color: rgb(255, 0, 0);
+}
